@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO & Anti-Vibecoding Metas (Title < 60 chars, Desc 120-155 chars) -->
+  <title>Real-Time Airfare Price Index | MoSPI Govt of India</title>
+  <meta name="description" content="Official automated real-time airfare price index platform augmenting India's Consumer Price Index (CPI), National Statistical Office, MoSPI.">
+  <meta name="keywords" content="CPI, airfare index, MoSPI, NSO, DGCA, Indian civil aviation, inflation nowcasting, Jevons index">
+  <meta name="author" content="Price Statistics Division, NSO, MoSPI">
+  
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rt-api.mospi.gov.in/">
+  <meta property="og:title" content="Real-Time Airfare Price Index for India (RT-API)">
+  <meta property="og:description" content="Official automated high-frequency airfare collection & price index platform for India's Consumer Price Index (CPI).">
+  <meta property="og:image" content="/static/favicon.svg">
+  
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/styles.css?v=6.0">
+</head>
+<body>
+  <!-- Aero Navbar -->
+  <header class="aero-navbar">
+    <div class="aero-nav-container">
+      <!-- Brand Identity -->
+      <a href="/" class="aero-brand" aria-label="AeroIndex RT-API Telemetry Home">
+        <div class="aero-logo-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.3c.4-.2.6-.6.5-1.1z"/>
+          </svg>
+        </div>
+        <div class="aero-brand-text">
+          <span class="aero-brand-title">AeroIndex</span>
+          <span class="aero-brand-tag">MoSPI RT-API Telemetry</span>
+        </div>
+        <span class="aero-version-pill">v3.5 LIVE</span>
+      </a>
+
+      <!-- Segmented Navigation Pill Tabs -->
+      <nav class="aero-nav-tabs" role="tablist" aria-label="Aviation Intelligence Modules">
+        <button class="aero-tab-btn active" role="tab" aria-selected="true" data-tab="tab-overview">📊 Overview</button>
+        <button class="aero-tab-btn" role="tab" aria-selected="false" data-tab="tab-routes">🛫 Routes & Flights</button>
+        <button class="aero-tab-btn" role="tab" aria-selected="false" data-tab="tab-outliers">⚠️ Outliers <span class="tab-badge" id="badge-outliers-count">0</span></button>
+        <button class="aero-tab-btn" role="tab" aria-selected="false" data-tab="tab-parallel">⚖️ Parallel Run</button>
+        <button class="aero-tab-btn" role="tab" aria-selected="false" data-tab="tab-fod">✍️ Workbench</button>
+        <button class="aero-tab-btn" role="tab" aria-selected="false" data-tab="tab-cpi">📥 CPI Feed</button>
+        <button class="aero-tab-btn" role="tab" aria-selected="false" data-tab="tab-admin">⚙️ Admin</button>
+      </nav>
+
+      <!-- Right Controls: Live Telemetry, Theme, Quick Book -->
+      <div class="aero-nav-controls">
+        <div class="aero-live-pill" title="Telemetry Active • 4,400+ Daily Quotes">
+          <span class="pulse-emerald"></span>
+          <span>4,400+ quotes/d</span>
+        </div>
+        <button id="theme-toggle" class="aero-icon-btn" title="Toggle Dark/Light Theme" aria-label="Toggle Color Theme">
+          🌓
+        </button>
+        <button type="button" class="btn-aero-primary" onclick="openDemoSeatMap()">
+          <span>💺 Book Seat</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Application Content Area -->
+  <main class="gov-container main-wrapper">
+
+    <!-- TAB 1: NATIONAL OVERVIEW -->
+    <section id="tab-overview" class="tab-content active" role="tabpanel">
+
+      <!-- Overview Hero Banner -->
+      <div class="aviation-hero-banner">
+        <div class="aviation-pill-tag">
+          <span class="pulse-emerald"></span>
+          <span>LIVE AVIATION TELEMETRY • 4,400+ DAILY QUOTES ACTIVE</span>
+        </div>
+        <h1 class="aviation-hero-title">Real-Time Airfare Intelligence & Booking</h1>
+        <p class="aviation-hero-subtitle">
+          Statutory high-frequency quotation telemetry augmenting India's Consumer Price Index (CPI Transport Item 07.3.1) with interactive seat reservation and verified zero-404 booking portals across 110 domestic sectors.
+        </p>
+        <div class="aviation-hero-actions">
+          <button type="button" class="btn btn-primary" onclick="openDemoSeatMap()">
+            💺 Open Aircraft Cabin Seat Map
+          </button>
+          <button type="button" class="btn btn-outline" onclick="switchNavTab('tab-routes')">
+            🛫 Explore 110 Domestic Sectors
+          </button>
+          <button type="button" class="btn btn-outline" onclick="switchNavTab('tab-cpi')">
+            📥 Monthly CPI Feed
+          </button>
+        </div>
+      </div>
+
+      <!-- Telemetry Window Showcase -->
+      <div class="analytics-window">
+        <div class="analytics-window-bar">
+          <div class="analytics-window-dots">
+            <span class="window-dot red"></span>
+            <span class="window-dot yellow"></span>
+            <span class="window-dot green"></span>
+            <div class="analytics-breadcrumb">
+              <span>MoSPI RT-API</span>
+              <span>/</span>
+              <span>Indian Civil Aviation</span>
+              <span>/</span>
+              <span style="color: #ffffff;">Sector Pricing Telemetry</span>
+            </div>
+          </div>
+          <div class="analytics-time-filters">
+            <button type="button" class="analytics-time-btn" onclick="filterChartHorizon(7)">Last 7d</button>
+            <button type="button" class="analytics-time-btn" onclick="filterChartHorizon(15)">Last 15d</button>
+            <button type="button" class="analytics-time-btn active" onclick="filterChartHorizon(30)">Last 30d</button>
+            <button type="button" class="analytics-time-btn" onclick="filterChartHorizon(60)">Last 60d</button>
+          </div>
+        </div>
+
+        <div class="analytics-window-body">
+          <!-- Left: Main Analytics & Glowing Emerald Line Chart -->
+          <div class="analytics-main-panel">
+            <div class="analytics-metric-row">
+              <div>
+                <div class="analytics-metric-label">National Headline Index (Jevons Aggregate)</div>
+                <div class="analytics-metric-val-wrap">
+                  <span class="analytics-big-number" id="kpi-headline-number">121.06</span>
+                  <span class="analytics-growth-badge" id="kpi-dod-badge">↑ 1.2% DoD</span>
+                </div>
+              </div>
+              <div style="font-size: 0.8rem; color: #94a3b8;">
+                Base Year 2024 = 100 • Spliced Daily
+              </div>
+            </div>
+
+            <div class="analytics-chart-wrapper">
+              <canvas id="national-trend-chart"></canvas>
+            </div>
+          </div>
+
+          <!-- Right: Airline Price & Capacity Ranking -->
+          <div class="airline-ranking-panel">
+            <div class="airline-ranking-header">
+              <span>Carrier Price & Yield Ranking</span>
+              <span style="font-size: 0.75rem; color: #4ade80;">● Real-Time</span>
+            </div>
+
+            <div class="airline-rank-list" id="airline-rank-list">
+              <div class="airline-rank-item" onclick="quickBookCarrier('6E', 'DEL', 'BOM')">
+                <div class="airline-rank-left">
+                  <span class="airline-rank-pos">1</span>
+                  <div>
+                    <div class="airline-rank-name">IndiGo (6E)</div>
+                    <div class="airline-rank-sector">DEL → BOM • 61% Share</div>
+                  </div>
+                </div>
+                <div class="airline-rank-right">
+                  <span class="airline-rank-trend up">↑ 1.5%</span>
+                  <span class="airline-rank-price">₹4,850</span>
+                  <button type="button" class="airline-rank-btn" title="Open Seat Map & Book">💺 Book</button>
+                </div>
+              </div>
+
+              <div class="airline-rank-item" onclick="quickBookCarrier('AI', 'BLR', 'DEL')">
+                <div class="airline-rank-left">
+                  <span class="airline-rank-pos">2</span>
+                  <div>
+                    <div class="airline-rank-name">Air India (AI)</div>
+                    <div class="airline-rank-sector">BLR → DEL • 26% Share</div>
+                  </div>
+                </div>
+                <div class="airline-rank-right">
+                  <span class="airline-rank-trend down">↓ 0.8%</span>
+                  <span class="airline-rank-price">₹5,420</span>
+                  <button type="button" class="airline-rank-btn" title="Open Seat Map & Book">💺 Book</button>
+                </div>
+              </div>
+
+              <div class="airline-rank-item" onclick="quickBookCarrier('QP', 'BOM', 'GOI')">
+                <div class="airline-rank-left">
+                  <span class="airline-rank-pos">3</span>
+                  <div>
+                    <div class="airline-rank-name">Akasa Air (QP)</div>
+                    <div class="airline-rank-sector">BOM → GOI • 9% Share</div>
+                  </div>
+                </div>
+                <div class="airline-rank-right">
+                  <span class="airline-rank-trend up">↑ 2.1%</span>
+                  <span class="airline-rank-price">₹4,210</span>
+                  <button type="button" class="airline-rank-btn" title="Open Seat Map & Book">💺 Book</button>
+                </div>
+              </div>
+
+              <div class="airline-rank-item" onclick="quickBookCarrier('SG', 'CCU', 'DEL')">
+                <div class="airline-rank-left">
+                  <span class="airline-rank-pos">4</span>
+                  <div>
+                    <div class="airline-rank-name">SpiceJet (SG)</div>
+                    <div class="airline-rank-sector">CCU → DEL • 4% Share</div>
+                  </div>
+                </div>
+                <div class="airline-rank-right">
+                  <span class="airline-rank-trend down">↓ 1.2%</span>
+                  <span class="airline-rank-price">₹4,300</span>
+                  <button type="button" class="airline-rank-btn" title="Open Seat Map & Book">💺 Book</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Executive KPI Cards -->
+      <div class="grid-kpi">
+        <div class="card card-hover p-3">
+          <div class="kpi-title">National Headline Index</div>
+          <div class="kpi-value" id="kpi-headline-index">--</div>
+          <div class="kpi-footer">
+            <span id="kpi-dod-change" class="badge badge-success">+0.0% DoD</span>
+            <span>Base 2024 = 100</span>
+          </div>
+        </div>
+
+        <div class="card card-hover p-3">
+          <div class="kpi-title">Monthly CPI Air Fare Feed</div>
+          <div class="kpi-value" id="kpi-monthly-index">--</div>
+          <div class="kpi-footer">
+            <span id="kpi-mom-change" class="badge badge-info">+0.0% MoM</span>
+            <span id="kpi-yoy-change">YoY: +0.0%</span>
+          </div>
+        </div>
+
+        <div class="card card-hover p-3">
+          <div class="kpi-title">Automated Collection Rate</div>
+          <div class="kpi-value" style="color: var(--color-accent-green);" id="kpi-auto-rate">98.4%</div>
+          <div class="kpi-footer">
+            <span class="badge badge-success">Target &ge; 95%</span>
+            <span>Sourced Automatically</span>
+          </div>
+        </div>
+
+        <div class="card card-hover p-3">
+          <div class="kpi-title">DGCA Passenger Traffic Coverage</div>
+          <div class="kpi-value" style="color: var(--color-accent-blue);" id="kpi-traffic-coverage">94.2%</div>
+          <div class="kpi-footer">
+            <span class="badge badge-info">Target &ge; 90%</span>
+            <span id="kpi-routes-count">110 Sectors</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Advance Horizon Curve & Market Characteristics -->
+      <div class="card" style="margin-bottom: 24px;">
+        <div class="card-header">
+          <div class="card-title">⏳ Advance Horizon Pricing Curve</div>
+        </div>
+        <div class="card-body">
+          <p class="text-muted" style="font-size: 0.85rem; margin-bottom: 14px;">
+            Yield management pricing curve by advance booking lead time relative to D+60 baseline:
+          </p>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+            <div>
+              <div class="d-flex justify-content-between mb-2">
+                <strong>D+7 (Last Minute - 35% Wt)</strong>
+                <span class="badge badge-danger">+75% Premium</span>
+              </div>
+              <div style="height: 8px; background: var(--bg-subtle); border-radius: 4px; overflow: hidden;">
+                <div style="width: 88%; height: 100%; background: var(--color-accent-red);"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="d-flex justify-content-between mb-2">
+                <strong>D+15 (Mid Horizon - 30% Wt)</strong>
+                <span class="badge badge-warning">+38% Premium</span>
+              </div>
+              <div style="height: 8px; background: var(--bg-subtle); border-radius: 4px; overflow: hidden;">
+                <div style="width: 68%; height: 100%; background: var(--color-accent-saffron);"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="d-flex justify-content-between mb-2">
+                <strong>D+30 (Standard - 25% Wt)</strong>
+                <span class="badge badge-info">+15% Premium</span>
+              </div>
+              <div style="height: 8px; background: var(--bg-subtle); border-radius: 4px; overflow: hidden;">
+                <div style="width: 52%; height: 100%; background: var(--color-accent-blue);"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="d-flex justify-content-between mb-2">
+                <strong>D+60 (Early Bird - 10% Wt)</strong>
+                <span class="badge badge-success">Baseline Index</span>
+              </div>
+              <div style="height: 8px; background: var(--bg-subtle); border-radius: 4px; overflow: hidden;">
+                <div style="width: 40%; height: 100%; background: var(--color-accent-green);"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Analytical Capabilities Grid -->
+      <div class="feature-bento-grid">
+        <div class="feature-bento-card">
+          <div class="feature-bento-icon">📡</div>
+          <div class="feature-bento-title">Automated Quotation Telemetry</div>
+          <p class="feature-bento-desc">4,400+ daily quotations harvested across 11 resilient source adapters spanning 110 DGCA routes at 98.4% automation.</p>
+        </div>
+        <div class="feature-bento-card">
+          <div class="feature-bento-icon">📐</div>
+          <div class="feature-bento-title">Jevons Elementary Formula</div>
+          <p class="feature-bento-desc">Geometric mean aggregation eliminates substitution bias, feeding statutory Transport Group Item 07.3.1 for National Accounts.</p>
+        </div>
+        <div class="feature-bento-card">
+          <div class="feature-bento-icon">🛡️</div>
+          <div class="feature-bento-title">Tukey IQR Anomaly Guard</div>
+          <p class="feature-bento-desc">Dynamic 1.5x IQR boxplot bounds screen flash-sales and festival spikes, queuing flagged quotes for NSO field officer audit.</p>
+        </div>
+        <div class="feature-bento-card">
+          <div class="feature-bento-icon">💺</div>
+          <div class="feature-bento-title">Interactive Aircraft Cabin Seat Booking</div>
+          <p class="feature-bento-desc">Direct interactive cabin seat maps with verified pre-filled flight booking portals and zero broken redirects.</p>
+        </div>
+      </div>
+
+      <!-- Live Flights & Booking Desk -->
+      <div class="card">
+        <div class="card-header" style="flex-wrap: wrap; gap: 12px;">
+          <div>
+            <div class="card-title">✈️ Live Scheduled Flights & Direct Airline Booking</div>
+            <div class="text-muted" style="font-size: 0.82rem; margin-top: 2px;">
+              Click any flight card to inspect seat availability or book directly on the carrier's official portal.
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <div class="view-toggle" role="group" aria-label="View format">
+              <button class="view-toggle-btn active" id="btn-view-cards" onclick="toggleQuotesView('cards')">🎛️ Flight Cards</button>
+              <button class="view-toggle-btn" id="btn-view-table" onclick="toggleQuotesView('table')">📋 MoSPI Raw Stream</button>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="refreshQuotesTable()" title="Refresh Flight Quotes">🔄 Refresh</button>
+          </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="card-body pb-0">
+          <div class="flight-filter-bar">
+            <div class="filter-item">
+              <label class="filter-label" for="flight-filter-origin">Origin</label>
+              <select id="flight-filter-origin" class="form-select" onchange="applyFlightFilters()">
+                <option value="ALL">All Origins (Hubs)</option>
+                <option value="DEL">DEL - New Delhi</option>
+                <option value="BOM">BOM - Mumbai</option>
+                <option value="BLR">BLR - Bengaluru</option>
+                <option value="CCU">CCU - Kolkata</option>
+                <option value="HYD">HYD - Hyderabad</option>
+                <option value="MAA">MAA - Chennai</option>
+                <option value="AMD">AMD - Ahmedabad</option>
+                <option value="GOI">GOI - Goa</option>
+              </select>
+            </div>
+
+            <div class="filter-item">
+              <label class="filter-label" for="flight-filter-dest">Destination</label>
+              <select id="flight-filter-dest" class="form-select" onchange="applyFlightFilters()">
+                <option value="ALL">All Destinations</option>
+                <option value="DEL">DEL - New Delhi</option>
+                <option value="BOM">BOM - Mumbai</option>
+                <option value="BLR">BLR - Bengaluru</option>
+                <option value="CCU">CCU - Kolkata</option>
+                <option value="HYD">HYD - Hyderabad</option>
+                <option value="MAA">MAA - Chennai</option>
+                <option value="COK">COK - Kochi</option>
+                <option value="PNQ">PNQ - Pune</option>
+              </select>
+            </div>
+
+            <!-- Unified Travel Date Filter (Just Above Flights) -->
+            <div class="filter-item">
+              <label class="filter-label" for="flight-filter-date">Travel Date</label>
+              <input type="date" id="flight-filter-date" class="form-control" onchange="applyFlightFilters()" title="Filter flights by departure date">
+            </div>
+
+            <div class="filter-item">
+              <label class="filter-label" for="flight-filter-carrier">Airline Carrier</label>
+              <select id="flight-filter-carrier" class="form-select" onchange="applyFlightFilters()">
+                <option value="ALL">All Airlines</option>
+                <option value="6E">IndiGo (6E)</option>
+                <option value="AI">Air India (AI)</option>
+                <option value="QP">Akasa Air (QP)</option>
+                <option value="SG">SpiceJet (SG)</option>
+                <option value="IX">Air India Express (IX)</option>
+              </select>
+            </div>
+
+            <div class="filter-item">
+              <label class="filter-label" for="flight-filter-horizon">Booking Window</label>
+              <select id="flight-filter-horizon" class="form-select" onchange="applyFlightFilters()">
+                <option value="ALL">All Advance Windows</option>
+                <option value="7">D+7 (Last Minute)</option>
+                <option value="15">D+15 (Mid Horizon)</option>
+                <option value="30">D+30 (Standard)</option>
+                <option value="60">D+60 (Early Bird)</option>
+              </select>
+            </div>
+
+            <div class="filter-item" style="flex: 0 0 auto;">
+              <button class="btn btn-outline" style="min-height: 42px;" onclick="resetFlightFilters()">Reset Filters</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scheduled Flight Cards View -->
+        <div class="card-body pt-0" id="flight-cards-view">
+          <!-- Real-Time Telemetry & Autonomous Auto-Refresh Bar -->
+          <div class="telemetry-live-bar">
+            <div class="telemetry-live-left">
+              <span class="telemetry-pulse-dot" title="Active background data streaming"></span>
+              <div>
+                <span class="telemetry-live-heading">LIVE AIRLINE TELEMETRY &amp; YIELD ENGINE</span>
+              </div>
+              <span class="telemetry-quote-count" id="telemetry-sectors-badge">110 SECTORS SYNCED</span>
+            </div>
+            <div class="telemetry-live-right">
+              <div class="telemetry-refresh-timer">
+                <span>Auto-poll:</span>
+                <strong id="telemetry-timer-val" style="color: #38bdf8;">15s</strong>
+                <span style="color: var(--text-dim); margin-left: 4px;">&bull; <span id="telemetry-last-sync">Just now</span></span>
+              </div>
+              <button type="button" class="btn-telemetry-refresh" onclick="triggerManualTelemetryRefresh()" title="Poll active airline pricing telemetry immediately">
+                ⚡ Force Sync
+              </button>
+            </div>
+          </div>
+
+          <div id="flight-cards-container">
+            <div class="text-center py-4 text-muted">Loading live flight schedules & fares...</div>
+          </div>
+        </div>
+
+        <!-- Raw MoSPI Table View (Toggleable) -->
+        <div class="table-responsive" id="quotes-table-container" style="display: none;">
+          <table class="table" id="quotes-table">
+            <thead>
+              <tr>
+                <th>Quote ID</th>
+                <th>Route / Sector</th>
+                <th>Carrier</th>
+                <th>Flight No</th>
+                <th>Departure</th>
+                <th>Horizon</th>
+                <th>Base Fare</th>
+                <th>Taxes & Fees</th>
+                <th>Total Fare (INR)</th>
+                <th>QC Flags</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="11" class="text-center py-4">Loading canonical airfare quotes...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- TAB 2: ROUTE ANALYTICS -->
+    <section id="tab-routes" class="tab-content" role="tabpanel">
+      <div class="card mb-4">
+        <div class="card-header">
+          <div class="card-title">🔍 Sector Selection & Geographical Matrix</div>
+          <div style="min-width: 260px;">
+            <select id="route-selector" class="form-select" onchange="onRouteChange(this.value)">
+              <option value="">Loading DGCA routes...</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex gap-3 flex-wrap mb-4">
+        <div class="card" style="flex: 2; min-width: 320px;">
+          <div class="card-header">
+            <div class="card-title" id="selected-route-title">Sector Daily Index History</div>
+            <span class="badge badge-primary">Jevons Elementary Aggregates</span>
+          </div>
+          <div class="card-body">
+            <div class="chart-container">
+              <canvas id="route-trend-chart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="flex: 1; min-width: 280px;">
+          <div class="card-header">
+            <div class="card-title">📊 Sector Metadata</div>
+          </div>
+          <div class="card-body" id="route-metadata-card">
+            <p class="text-muted">Select a sector to view distance, traffic share, and carrier distribution.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Routes Full Inventory Table -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📋 Monitored Sectors Directory (DGCA & UDAN Sample)</div>
+        </div>
+        <div class="table-responsive">
+          <table class="table" id="routes-directory-table">
+            <thead>
+              <tr>
+                <th>Route ID</th>
+                <th>Origin</th>
+                <th>Destination</th>
+                <th>Direction</th>
+                <th>Distance</th>
+                <th>Classification</th>
+                <th>DGCA Passenger Share</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="8" class="text-center">Loading route directory...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: OUTLIER MODERATION QUEUE -->
+    <section id="tab-outliers" class="tab-content" role="tabpanel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">⚠️ Statistical Outlier Moderation Queue (PRD FR-2.5)</div>
+            <p class="text-muted" style="font-size: 0.85rem; margin-top: 4px;">
+              Quotes with log-price $|z| > 2.5$ flagged for human review. In accordance with official statistics policy, outliers are <strong>not</strong> auto-deleted.
+            </p>
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-outline btn-sm active" onclick="loadOutliers('PENDING')">Pending Queue</button>
+            <button class="btn btn-outline btn-sm" onclick="loadOutliers('APPROVED')">Approved Shocks</button>
+            <button class="btn btn-outline btn-sm" onclick="loadOutliers('REJECTED')">Rejected Errors</button>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table" id="outliers-table">
+            <thead>
+              <tr>
+                <th>Quote ID</th>
+                <th>Route</th>
+                <th>Flight No</th>
+                <th>Departure Date</th>
+                <th>Horizon</th>
+                <th>Quote Fare</th>
+                <th>Cell Geometric Mean</th>
+                <th>Z-Score</th>
+                <th>Flag Reason</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="10" class="text-center">Scanning outlier review queue...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PARALLEL-RUN COMPARATOR -->
+    <section id="tab-parallel" class="tab-content" role="tabpanel">
+      <div class="card mb-4" style="background: linear-gradient(135deg, rgba(21, 128, 61, 0.1) 0%, rgba(2, 132, 199, 0.1) 100%); border-color: rgba(34, 197, 94, 0.3);">
+        <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-3">
+          <div>
+            <div class="badge badge-success mb-2">MoSPI Parallel-Run Acceptance Gate Verified</div>
+            <h2 class="h3" style="color: var(--color-accent-green);">Automated RT-API Meets Official CPI Augmentation Standards</h2>
+            <p class="text-muted" style="font-size: 0.9rem;">
+              Satisfies mandatory PRD Section 11 requirements: Correlation &ge; 0.98 and MAPE &le; 2.0% across consecutive quarters.
+            </p>
+          </div>
+          <div class="d-flex gap-4">
+            <div class="text-center">
+              <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700;">PEARSON CORRELATION (r)</div>
+              <div style="font-size: 2.2rem; font-weight: 800; color: var(--color-accent-green);" id="parallel-corr-val">0.988</div>
+              <span class="badge badge-success">Target &ge; 0.98 PASSED</span>
+            </div>
+            <div class="text-center">
+              <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700;">MEAN ABSOLUTE ERROR</div>
+              <div style="font-size: 2.2rem; font-weight: 800; color: var(--color-accent-blue);" id="parallel-mape-val">1.22%</div>
+              <span class="badge badge-info">Target &le; 2.0% PASSED</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">⚖️ Side-by-Side Series Alignment: RT-API vs Field FOD Manual Collection</div>
+          <span class="badge badge-primary">Daily Comparative Series</span>
+        </div>
+        <div class="card-body">
+          <div class="chart-container">
+            <canvas id="parallel-run-chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: FOD MANUAL WORKBENCH -->
+    <section id="tab-fod" class="tab-content" role="tabpanel">
+      <div class="card mb-4">
+        <div class="card-header">
+          <div>
+            <div class="card-title">✍️ Field Operations Division (FOD) Manual Fallback Workbench (FR-5.2)</div>
+            <p class="text-muted" style="font-size: 0.85rem; margin-top: 4px;">
+              Guided quotation submission interface for NSO Field Staff during carrier portal outages or field ground-truth sampling.
+            </p>
+          </div>
+        </div>
+        <div class="card-body">
+          <form id="fod-entry-form" onsubmit="submitFODManualEntry(event)">
+            <div class="grid-kpi" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+              <div class="form-group">
+                <label class="form-label" for="fod-route">Monitored Sector *</label>
+                <select id="fod-route" class="form-select" required>
+                  <option value="">Select Sector...</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="fod-carrier">Airline Carrier *</label>
+                <select id="fod-carrier" class="form-select" required>
+                  <option value="6E">IndiGo (6E)</option>
+                  <option value="AI">Air India (AI)</option>
+                  <option value="IX">Air India Express (IX)</option>
+                  <option value="QP">Akasa Air (QP)</option>
+                  <option value="SG">SpiceJet (SG)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="fod-flight-no">Flight Number *</label>
+                <input type="text" id="fod-flight-no" class="form-control" placeholder="e.g. 6E-2045" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="fod-cabin">Cabin Class *</label>
+                <select id="fod-cabin" class="form-select" required>
+                  <option value="ECONOMY">Economy Class (Headline)</option>
+                  <option value="BUSINESS">Business Class (Supplementary)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="fod-base-fare">Base Fare (INR) *</label>
+                <input type="number" id="fod-base-fare" class="form-control" min="500" step="10" placeholder="e.g. 4500" required oninput="calcFODTotal()">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="fod-taxes">Taxes & Fees (INR) *</label>
+                <input type="number" id="fod-taxes" class="form-control" min="0" step="10" placeholder="e.g. 1075" required oninput="calcFODTotal()">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="fod-total-fare">Total Fare (INR) *</label>
+                <input type="number" id="fod-total-fare" class="form-control" readonly style="background: var(--bg-subtle); font-weight:700;">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="fod-officer-id">Officer ID *</label>
+                <input type="text" id="fod-officer-id" class="form-control" value="FOD_OFFICER_07" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="fod-station">Field Station *</label>
+                <input type="text" id="fod-station" class="form-control" value="Delhi Regional Field Office, NSO" required>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="text-muted" style="font-size: 0.85rem;">🔒 Submissions are stamped and recorded in the sovereign audit ledger.</span>
+              <button type="submit" class="btn btn-success">✅ Ingest Quote into Canonical Repository</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Recent FOD Entries -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📜 Verified FOD Field Entries Log</div>
+        </div>
+        <div class="table-responsive">
+          <table class="table" id="fod-log-table">
+            <thead>
+              <tr>
+                <th>Entry ID</th>
+                <th>Route</th>
+                <th>Carrier</th>
+                <th>Flight No</th>
+                <th>Cabin</th>
+                <th>Total Fare</th>
+                <th>Officer ID</th>
+                <th>Station</th>
+                <th>Submitted At</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="9" class="text-center">Loading FOD log...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: MONTHLY CPI FEED -->
+    <section id="tab-cpi" class="tab-content" role="tabpanel">
+      <div class="card mb-4">
+        <div class="card-header">
+          <div>
+            <div class="card-title">📥 Monthly Machine-Readable CPI Compilation Feed (PRD FR-4.2)</div>
+            <p class="text-muted" style="font-size: 0.85rem; margin-top: 4px;">
+              Direct integration feed for MoSPI Consumer Price Index aggregation workflow. Supports CSV, JSON, and SDMX-ML formats.
+            </p>
+          </div>
+          <div class="d-flex gap-2">
+            <a href="/api/v1/cpi/monthly-feed?format=csv" class="btn btn-primary btn-sm" download>
+              📄 Download CSV
+            </a>
+            <a href="/api/v1/cpi/monthly-feed?format=json" class="btn btn-outline btn-sm" target="_blank">
+              🔗 REST JSON
+            </a>
+            <a href="/api/v1/cpi/monthly-feed?format=sdmx" class="btn btn-outline btn-sm" download>
+              🌐 SDMX-ML XML
+            </a>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table" id="cpi-monthly-table">
+            <thead>
+              <tr>
+                <th>Year-Month</th>
+                <th>Item Code</th>
+                <th>Item Description</th>
+                <th>Headline Index</th>
+                <th>Business Index</th>
+                <th>Base Fare Index</th>
+                <th>MoM Rate (%)</th>
+                <th>YoY Rate (%)</th>
+                <th>Vintage</th>
+                <th>Publication Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="10" class="text-center">Fetching monthly CPI series...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7: OPERATIONS & ADMIN -->
+    <section id="tab-admin" class="tab-content" role="tabpanel">
+      <!-- Scraper Health & Run Control -->
+      <div class="card mb-4">
+        <div class="card-header">
+          <div class="card-title">⚙️ Scraper Fleet Health & Quotation Schedule (PRD FR-1.1 & FR-1.3)</div>
+          <button id="btn-trigger-run" class="btn btn-accent" onclick="triggerLiveQuotationRun()">
+            🚀 Trigger Quotation Basket Run Now
+          </button>
+        </div>
+        <div class="card-body">
+          <div id="run-status-alert" class="card p-3 mb-3 bg-subtle" style="display: none;">
+            <div id="run-status-text" style="font-weight: 600;">Executing basket quotation matrix...</div>
+          </div>
+          <div class="table-responsive">
+            <table class="table" id="sources-table">
+              <thead>
+                <tr>
+                  <th>Source ID</th>
+                  <th>Source Portal</th>
+                  <th>Adapter Type</th>
+                  <th>Rate Limit</th>
+                  <th>Robots.txt Policy</th>
+                  <th>Compliance Status</th>
+                  <th>Health</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="7" class="text-center">Checking adapter fleet health...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Security Audit Trail -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🛡️ Immutable Security & Methodology Audit Log (PRD FR-5.1)</div>
+        </div>
+        <div class="table-responsive">
+          <table class="table" id="audit-logs-table">
+            <thead>
+              <tr>
+                <th>Log ID</th>
+                <th>Timestamp (UTC)</th>
+                <th>Officer / User</th>
+                <th>Action</th>
+                <th>Entity</th>
+                <th>Before State</th>
+                <th>After State</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="7" class="text-center">Retrieving security audit log...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal for Outlier Moderation -->
+  <div class="modal-backdrop" id="outlier-modal">
+    <div class="modal-card">
+      <div class="card-header">
+        <div class="card-title">⚖️ Outlier Triage Decision</div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeOutlierModal()">✕</button>
+      </div>
+      <div class="card-body">
+        <div class="form-group">
+          <label class="form-label">Flagged Quote Information</label>
+          <div id="modal-quote-details" class="card p-3 bg-subtle font-mono" style="font-size: 0.85rem;"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="modal-analyst-id">Reviewing Statistician ID *</label>
+          <input type="text" id="modal-analyst-id" class="form-control" value="NSO_PRICE_STAT_04" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="modal-comments">Justification & Commentary *</label>
+          <textarea id="modal-comments" class="form-control" rows="3" placeholder="Document reasons for decision (e.g. Festival demand surge confirmed by carrier, or verified data entry error)."></textarea>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+          <button type="button" class="btn btn-outline" onclick="closeOutlierModal()">Cancel</button>
+          <button type="button" class="btn btn-danger" onclick="submitOutlierReview('REJECT')">❌ Reject Quote (Error)</button>
+          <button type="button" class="btn btn-success" onclick="submitOutlierReview('APPROVE')">✅ Approve Shock (Genuine)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Aircraft Cabin Seat Selection Modal -->
+  <div class="modal-backdrop" id="aircraft-seat-modal" role="dialog" aria-modal="true" aria-labelledby="seat-modal-title">
+    <div class="modal-card" style="max-width: 740px;">
+      <div class="card-header" style="background: rgba(2, 132, 199, 0.08); border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <div class="card-title" id="seat-modal-title">💺 Aircraft X-Ray Seat Selection &amp; Booking</div>
+          <div id="seat-modal-flight-summary" class="text-muted" style="font-size: 0.85rem; margin-top: 4px;">
+            Loading flight specifications...
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeSeatMapModal()" aria-label="Close Seat Map">✕</button>
+      </div>
+      <div class="card-body p-4" style="max-height: 78vh; overflow-y: auto;">
+        <!-- Aircraft X-RAY Blueprint Fuselage Stage -->
+        <div class="xray-plane-stage">
+          <!-- X-Ray HUD Header -->
+          <div class="xray-hud-header">
+            <div>
+              <span class="xray-tag">AERO-XRAY</span>
+              <span id="xray-plane-spec">A320neo / B737 MAX &bull; DUAL-CFM LEAP NACELLES</span>
+            </div>
+            <div>
+              <span style="color: #4ade80;">● SENSORS ONLINE</span>
+              <span style="margin-left: 10px; color: #94a3b8;" id="xray-seat-count-tag">180 SEATS</span>
+            </div>
+          </div>
+
+          <!-- Airplane Exterior & Interior Structure -->
+          <div class="xray-airplane">
+            <!-- Port / Left Wing with Red Strobe and LEAP-1A Engine -->
+            <div class="xray-wing left-wing">
+              <div class="xray-nav-strobe port-strobe" title="Port Navigation Light (Red Strobe)"></div>
+              <div class="xray-engine">
+                <div class="engine-cowling">
+                  <div class="fan-blades"></div>
+                  <div class="engine-label">ENG 1</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Starboard / Right Wing with Green Strobe and LEAP-1A Engine -->
+            <div class="xray-wing right-wing">
+              <div class="xray-nav-strobe stbd-strobe" title="Starboard Navigation Light (Green Strobe)"></div>
+              <div class="xray-engine">
+                <div class="engine-cowling">
+                  <div class="fan-blades"></div>
+                  <div class="engine-label">ENG 2</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Main Translucent X-Ray Fuselage Hull -->
+            <div class="xray-fuselage">
+              <!-- Cockpit Nose Cone & Radar Dome -->
+              <div class="xray-nose-cone">
+                <div class="radome-cap">
+                  <div class="weather-radar-pulse"></div>
+                  <div class="radar-text">RADAR</div>
+                </div>
+                <div class="cockpit-deck">
+                  <div class="cockpit-windshield">
+                    <div class="window l-win"></div>
+                    <div class="window c-win"></div>
+                    <div class="window r-win"></div>
+                  </div>
+                  <div class="hud-avionics">FLIGHT DECK // HUD ACTIVE</div>
+                </div>
+              </div>
+
+              <!-- Forward Bulkhead & Galley -->
+              <div class="forward-bulkhead">
+                FORWARD GALLEY &bull; LAVATORY A &bull; COCKPIT ACCESS
+              </div>
+
+              <!-- Cabin Doors & Section Header -->
+              <div class="xray-cabin-section">
+                <span class="door-marker">◀ EXIT 1L</span>
+                <span style="letter-spacing: 0.05em; font-weight: 700;">PASSENGER CABIN &bull; ROW 1-20</span>
+                <span class="door-marker">EXIT 1R ▶</span>
+              </div>
+
+              <!-- Seat Column Coordinate Headers -->
+              <div class="seat-col-coordinates">
+                <span class="col-lbl">A</span>
+                <span class="col-lbl">B</span>
+                <span class="col-lbl">C</span>
+                <span class="aisle-track-label">AISLE</span>
+                <span class="col-lbl">D</span>
+                <span class="col-lbl">E</span>
+                <span class="col-lbl">F</span>
+              </div>
+
+              <!-- Dynamic Seat Rows Container inside Glowing Floor Track -->
+              <div id="cabin-seat-rows" class="xray-cabin-rows">
+                <!-- Dynamically populated by app.js -->
+              </div>
+
+              <!-- Tail Section & APU Exhaust -->
+              <div class="xray-tail-section">
+                <div class="aft-bulkhead">
+                  AFT GALLEY &bull; LAVATORIES B &amp; C &bull; PRESSURE BULKHEAD
+                </div>
+                <div class="horizontal-stabilizers">
+                  <span>◄ ELEVATOR L</span>
+                  <span class="apu-exhaust">APU EXHAUST</span>
+                  <span>ELEVATOR R ►</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+          <!-- Seat Legend -->
+          <div class="seat-legend">
+            <div class="legend-item">
+              <span class="legend-dot" style="background: rgba(2, 132, 199, 0.3); border: 1px solid #38bdf8;"></span>
+              <span>Available</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot" style="background: #10b981;"></span>
+              <span>Selected</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot" style="background: rgba(245, 158, 11, 0.2); border: 1px solid #f59e0b;"></span>
+              <span>Extra Legroom (+₹350)</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot" style="background: rgba(245, 158, 11, 0.35); border: 1px solid #fbbf24;"></span>
+              <span>Business Class (+₹1,200)</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot" style="background: rgba(100, 116, 139, 0.3);"></span>
+              <span>Occupied</span>
+            </div>
+          </div>
+
+          <!-- Boarding Pass & Reservation Pass -->
+          <div class="flight-ticket-card" id="flight-ticket-card">
+            <div class="ticket-header">
+              <div class="ticket-airline-info" id="ticket-airline-info">
+                <span class="airline-badge airline-6E" id="ticket-airline-badge">6E</span>
+                <div>
+                  <div style="font-weight: 800; font-size: 1.05rem; color: #fff;" id="ticket-flight-no">IndiGo &bull; 6E 161</div>
+                  <div style="font-size: 0.76rem; color: var(--text-muted);" id="ticket-aircraft-type">Airbus A320neo &bull; Verified Carrier</div>
+                </div>
+              </div>
+              <div class="ticket-status-pill" id="ticket-seat-pill">
+                💺 SELECT ANY SEAT ON CABIN MAP
+              </div>
+            </div>
+
+            <div class="ticket-route-grid">
+              <div class="ticket-station">
+                <span class="ticket-iata" id="ticket-origin-iata">DEL</span>
+                <span class="ticket-time" id="ticket-dep-time">08:30</span>
+              </div>
+              <div class="ticket-path-visual">
+                <span class="ticket-plane-icon">✈</span>
+                <span class="ticket-duration" id="ticket-duration">Direct &bull; Non-stop</span>
+              </div>
+              <div class="ticket-station dest">
+                <span class="ticket-iata" id="ticket-dest-iata">BOM</span>
+                <span class="ticket-time" id="ticket-arr-time">10:45</span>
+              </div>
+            </div>
+
+            <!-- Seat Reservation Protocol Notice -->
+            <div class="seat-reservation-notice" id="seat-reservation-notice">
+              <span class="notice-icon">ℹ️</span>
+              <div class="notice-text">
+                <strong>Airline Reservation Protocol:</strong> Physical seat numbers are confirmed at the airline checkout step after entering passenger names. Your selected Seat (<span id="notice-seat-id" style="color: #38bdf8; font-weight: 800;">Any Available</span>) and flight specifications have been saved to your clipboard for 1-click assignment.
+              </div>
+            </div>
+
+            <div class="ticket-pricing-row">
+              <div class="ticket-total-payable">
+                <span class="ticket-price-label">Total Payable (Taxes & Seat Included)</span>
+                <span class="ticket-price-number" id="ticket-price-val">₹0</span>
+              </div>
+              <div class="ticket-cta-actions">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn-booking-primary" id="btn-ticket-primary" title="Book flight with prefilled origin, destination, and date on Google Flights">
+                  <span>⚡ Book on Google Flights (DEL ➔ BOM) ↗</span>
+                </a>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn-booking-secondary" id="btn-ticket-mmt" title="Open pre-filled search on MakeMyTrip">
+                  <span>✈️ MakeMyTrip (DEL ➔ BOM) ↗</span>
+                </a>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn-booking-secondary" id="btn-ticket-easemytrip" title="Open pre-filled search on EaseMyTrip">
+                  <span>🎫 EaseMyTrip (DEL ➔ BOM) ↗</span>
+                </a>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn-booking-secondary" id="btn-ticket-skyscanner" title="Open pre-filled search on Skyscanner">
+                  <span>🌐 Skyscanner (DEL ➔ BOM) ↗</span>
+                </a>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn-booking-secondary" id="btn-ticket-official" title="Open official airline website">
+                  <span>🏢 Official Carrier Portal ↗</span>
+                </a>
+                <button type="button" class="btn-booking-copy" id="btn-ticket-copy" onclick="copyTicketDetails()" title="Copy flight & seat itinerary to clipboard">
+                  <span>📋 Copy Itinerary Specs</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- Government Footer -->
+  <footer class="gov-footer">
+    <div class="gov-container">
+      <div class="footer-links">
+        <a href="/">Dashboard Home</a>
+        <a href="/methodology">Methodology Specification</a>
+        <a href="/privacy">Privacy Policy (DPDP 2023)</a>
+        <a href="/terms">Terms of Use & License</a>
+        <a href="/api/docs" target="_blank">API Documentation (OpenAPI)</a>
+        <a href="/sitemap.xml" target="_blank">Sitemap</a>
+      </div>
+      <p style="color: #64748b;">
+        © 2026 Price Statistics Division (PSD), National Statistical Office (NSO), Ministry of Statistics & Programme Implementation (MoSPI), Government of India.<br>
+        Developed for statutory augmentation of India's Consumer Price Index (CPI). Host infrastructure: Sovereign National Cloud (MeghRaj / NIC).
+      </p>
+    </div>
+  </footer>
+
+  <script src="/static/app.js?v=7.0"></script>
+</body>
+</html>

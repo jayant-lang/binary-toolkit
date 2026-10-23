@@ -1,0 +1,43 @@
+.rocketride/
+
+
+# Environments & Secrets (CRITICAL)
+.env
+.env.*
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Dependencies
+node_modules/
+vendor/
+
+# Build & Output
+dist/
+build/
+out/
+.next/
+target/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+venv/
+.venv/
+env/
+ENV/
+
+# Databases
+*.sqlite
+*.sqlite3
+*.db

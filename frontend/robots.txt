@@ -1,0 +1,9 @@
+# Robots.txt for MoSPI RT-API Portal
+User-agent: *
+Allow: /
+Allow: /methodology
+Allow: /api/docs
+Disallow: /api/v1/admin/
+Disallow: /static/private/
+
+Sitemap: https://rt-api.mospi.gov.in/sitemap.xml

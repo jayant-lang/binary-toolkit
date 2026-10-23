@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Econometric Methodology | Real-Time Airfare Price Index (RT-API)</title>
+  <meta name="description" content="Official Statistical Methodology Specification for RT-API, Jevons elementary aggregates, and Laspeyres DGCA aggregation. MoSPI, Government of India.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="gov-header">
+    <div class="gov-container header-inner">
+      <div class="gov-brand">
+        <img src="/static/favicon.svg" alt="Emblem" width="40" height="40" class="gov-emblem">
+        <div class="gov-titles">
+          <span class="gov-ministry">MINISTRY OF STATISTICS & PROGRAMME IMPLEMENTATION</span>
+          <span class="gov-dept">National Statistical Office — Price Statistics Division</span>
+        </div>
+      </div>
+      <a href="/" class="btn btn-outline" style="color:white; border-color:rgba(255,255,255,0.4);">← Return to Portal</a>
+    </div>
+  </header>
+
+  <main class="gov-container page-content" style="max-width: 960px; margin: 40px auto; padding: 24px;">
+    <div class="card p-4">
+      <div class="badge badge-accent mb-2">Technical Standard: MoSPI-NSO-PSD-METH-01</div>
+      <h1 class="h2 mb-2">Statistical Methodology Specification</h1>
+      <p class="text-muted mb-4">Official Econometric Standards for High-Frequency Airfare Price Index Compilation</p>
+      <hr class="my-4">
+
+      <section class="mb-5">
+        <h3>1. The Quotation Basket Matrix</h3>
+        <p>The RT-API monitors a structured multidimensional basket designed to cover &ge; 90% of domestic passenger volume across India, augmented by regional UDAN sectors and key international routes.</p>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Specification</th>
+                <th>Statistical Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Sectors (Routes)</strong></td>
+                <td>85+ Domestic sectors (Metro-Metro, Metro-Tier 2) + 15 UDAN + 10 International</td>
+                <td>Comprehensive geographical representation</td>
+              </tr>
+              <tr>
+                <td><strong>Advance Horizons</strong></td>
+                <td>D+7, D+15, D+30, D+60 days ahead of departure</td>
+                <td>Reflects dynamic yield curves and booking lead-times</td>
+              </tr>
+              <tr>
+                <td><strong>Quotation Times</strong></td>
+                <td>08:00, 14:00, 20:00 IST daily</td>
+                <td>Suppresses intraday price volatility and auction noise</td>
+              </tr>
+              <tr>
+                <td><strong>Fare Definition</strong></td>
+                <td>Lowest publicly available fare incl. mandatory taxes (GST, UDF, PSF, ASF) & cabin baggage</td>
+                <td>Reflects true consumer out-of-pocket expenditure</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="mb-5">
+        <h3>2. Elementary Aggregation: Jevons Index Formula</h3>
+        <p>Within each elementary cell defined by <em>(Route &times; Direction &times; Airline &times; Cabin &times; Horizon)</em>, daily matched quote prices are aggregated using the unweighted geometric mean (<strong>Jevons index formula</strong>), in accordance with international CPI standards (ILO / IMF Consumer Price Index Manual):</p>
+        <div class="card p-3 bg-light my-3 text-center" style="font-size: 1.25rem; font-family: monospace;">
+          I<sub>Jevons</sub><sup>t</sup> = &prod;<sub>i=1</sub><sup>n</sup> ( p<sub>t,i</sub> / p<sub>0,i</sub> )<sup>1/n</sup> = [ &prod; p<sub>t,i</sub><sup>1/n</sup> ] / [ &prod; p<sub>0,i</sub><sup>1/n</sup> ]
+        </div>
+        <p>The Jevons formula is chosen over the Dutot or Carli indices because it satisfies both the <em>transitivity test</em> and <em>time reversal test</em>, preventing upward drift caused by dynamic airline yield algorithms.</p>
+      </section>
+
+      <section class="mb-5">
+        <h3>3. Route & National Level Laspeyres-Style Aggregation</h3>
+        <p>Elementary aggregates are consolidated to the route level using advance-purchase horizon weights ($w_h$) derived from DGCA ticketing lead-time curves, combined with airline market shares ($w_a$):</p>
+        <ul>
+          <li><strong>D+7 (Last Minute):</strong> 35% weight</li>
+          <li><strong>D+15 (Mid Horizon):</strong> 30% weight</li>
+          <li><strong>D+30 (Standard Advance):</strong> 25% weight</li>
+          <li><strong>D+60 (Early Bird):</strong> 10% weight</li>
+        </ul>
+        <p>National aggregation across all monitored sectors uses official annual DGCA passenger traffic volume shares:</p>
+        <div class="card p-3 bg-light my-3 text-center" style="font-size: 1.25rem; font-family: monospace;">
+          I<sub>National</sub><sup>t</sup> = &sum;<sub>r</sub> w<sub>r</sub><sup>DGCA</sup> &times; I<sub>r</sub><sup>t</sup>
+        </div>
+      </section>
+
+      <section class="mb-5">
+        <h3>4. Missing Data & Imputation Rules</h3>
+        <p>To maintain unbroken index continuity during source outages or temporary flight cancellations:</p>
+        <ol>
+          <li><strong>Carry-forward (&le; 2 consecutive days):</strong> The previous day's price relative is carried forward and tagged with flag <code>IMPUTED_CARRY_FORWARD</code>.</li>
+          <li><strong>Class-mean imputation (> 2 consecutive days):</strong> Missing cells are imputed using the weighted mean price movement of all other routes in the same distance band and cabin category, tagged with flag <code>IMPUTED_CLASS_MEAN</code>.</li>
+        </ol>
+      </section>
+
+      <section class="mb-5">
+        <h3>5. Outlier Detection: Log-Price Z-Scores</h3>
+        <p>Suspicious prices are flagged at the elementary cell level using log-transformed z-scores:</p>
+        <div class="card p-3 bg-light my-3 text-center" style="font-size: 1.25rem; font-family: monospace;">
+          z<sub>i</sub> = [ ln(p<sub>i</sub>) - &mu;<sub>ln(p)</sub> ] / &sigma;<sub>ln(p)</sub>
+        </div>
+        <p>Quotes with $|z_i| > 2.5$ are automatically routed to the <strong>Outlier Review Queue</strong> for manual triage by NSO Price Statisticians. Outliers are never automatically deleted; if approved as a genuine market shock (e.g. Diwali festive spike), they are retained with an audit justification flag.</p>
+      </section>
+
+      <section class="mb-5">
+        <h3>6. Parallel-Run Acceptance Gate</h3>
+        <p>Prior to official CPI index substitution, the automated RT-API must execute in parallel against traditional manual FOD field collection for &ge; 2 quarters, satisfying two mandatory statistical thresholds:</p>
+        <ul>
+          <li><strong>Pearson Correlation:</strong> $r \ge 0.98$</li>
+          <li><strong>Mean Absolute Percentage Error (MAPE):</strong> $\le 2.0\%$</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="gov-footer">
+    <div class="gov-container footer-content text-center">
+      <p>© 2026 Price Statistics Division, National Statistical Office, MoSPI, Government of India.</p>
+    </div>
+  </footer>
+</body>
+</html>
